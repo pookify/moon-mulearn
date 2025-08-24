@@ -1,0 +1,591 @@
+/* Root Variables */
+:root {
+  --primary-purple: #6366f1;
+  --deep-space: #0f0f23;
+  --cosmic-blue: #1e1b4b;
+  --star-white: #ffffff;
+  --moon-glow: #a855f7;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --accent-gold: #fbbf24;
+  --card-bg: rgba(30, 27, 75, 0.3);
+  --border-cosmic: rgba(99, 102, 241, 0.2);
+  --shadow-glow: 0 0 40px rgba(168, 85, 247, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--deep-space) 0%, var(--cosmic-blue) 50%, #1a1a2e 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Animated Star Background */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.stars-small {
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: twinkle 4s linear infinite, move-stars-small 50s linear infinite;
+}
+
+.stars-medium {
+  background-image: 
+    radial-gradient(3px 3px at 30px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 20px, #fff, transparent),
+    radial-gradient(3px 3px at 110px 90px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 250px 150px;
+  animation: twinkle 3s linear infinite, move-stars-medium 40s linear infinite;
+}
+
+.stars-large {
+  background-image: 
+    radial-gradient(4px 4px at 50px 50px, #fff, transparent),
+    radial-gradient(3px 3px at 120px 80px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 300px 200px;
+  animation: twinkle 2s linear infinite, move-stars-large 60s linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes move-stars-small {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-200px, -100px); }
+}
+
+@keyframes move-stars-medium {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-250px, -150px); }
+}
+
+@keyframes move-stars-large {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-300px, -200px); }
+}
+
+/* Audio Controls */
+.audio-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.audio-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border-cosmic);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.audio-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-glow);
+}
+
+.audio-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--text-primary);
+  transition: fill 0.3s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-top: 2rem;
+}
+
+.header-content {
+  animation: fadeInUp 1s ease-out;
+}
+
+.title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--star-white), var(--primary-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.title-icon {
+  font-size: 0.8em;
+  filter: drop-shadow(0 0 20px var(--moon-glow));
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Current Phase Section */
+.current-phase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-cosmic);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.current-moon-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.moon-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.moon-image {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.5));
+  transition: all 0.5s ease;
+  animation: moonGlow 4s ease-in-out infinite alternate;
+}
+
+.moon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
+  animation: pulseGlow 3s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes moonGlow {
+  0% { filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.5)); }
+  100% { filter: drop-shadow(0 0 50px rgba(168, 85, 247, 0.8)); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.3;
+  }
+}
+
+.phase-info {
+  flex-grow: 1;
+}
+
+.phase-name {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--star-white);
+}
+
+.phase-date {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.phase-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-cosmic);
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.detail-value {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* Controls */
+.controls {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.forecast-btn {
+  background: linear-gradient(135deg, var(--primary-purple), var(--moon-glow));
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.forecast-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+}
+
+.forecast-btn:active {
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.forecast-btn.active .btn-icon {
+  transform: rotate(180deg);
+}
+
+/* Forecast Section */
+.forecast {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.forecast.hidden {
+  display: none;
+}
+
+.forecast-title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.forecast-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-cosmic);
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  animation: slideInUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.forecast-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--primary-purple);
+}
+
+.forecast-moon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1rem;
+  filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.3));
+}
+
+.forecast-date {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.forecast-phase {
+  font-weight: 600;
+  color: var(--star-white);
+  font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-cosmic);
+  margin-top: 4rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .current-phase {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .moon-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .moon-image {
+    width: 130px;
+    height: 130px;
+  }
+
+  .moon-glow {
+    width: 170px;
+    height: 170px;
+  }
+
+  .phase-name {
+    font-size: 2rem;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+
+  .forecast-item {
+    padding: 1rem;
+  }
+
+  .forecast-moon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .audio-controls {
+    top: 15px;
+    right: 15px;
+  }
+
+  .audio-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .audio-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2.2rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .phase-name {
+    font-size: 1.6rem;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* High-resolution displays */
+@media (min-resolution: 2dppx) {
+  .moon-image,
+  .forecast-moon {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Parallax effect for scrolling */
+@media (prefers-reduced-motion: no-preference) {
+  .stars-small {
+    animation-duration: 50s, 40s;
+  }
+  
+  .stars-medium {
+    animation-duration: 40s, 50s;
+  }
+  
+  .stars-large {
+    animation-duration: 60s, 45s;
+  }
+}
+
+/* Dark mode support (already dark but for consistency) */
+@media (prefers-color-scheme: dark) {
+  /* Already optimized for dark mode */
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .stars,
+  .moon-image,
+  .moon-glow {
+    animation: none;
+  }
+  
+  .forecast-item:hover {
+    transform: none;
+  }
+  
+  .forecast-btn:hover {
+    transform: none;
+  }
+}
+
+/* Focus styles for accessibility */
+.forecast-btn:focus,
+.audio-btn:focus {
+  outline: 2px solid var(--primary-purple);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --text-primary: #ffffff;
+    --text-secondary: #e2e8f0;
+    --border-cosmic: rgba(99, 102, 241, 0.5);
+  }
+}
